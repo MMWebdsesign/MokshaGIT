@@ -59,17 +59,17 @@ function Navbar() {
       </div>
 
       <div
-        className={`overflow-hidden border-t border-brand-line bg-brand-graphite transition-all duration-300 xl:hidden ${
-          isOpen ? 'max-h-[420px] opacity-100' : 'max-h-0 opacity-0'
+        className={`border-t border-brand-line bg-brand-graphite transition-all duration-300 xl:hidden ${
+          isOpen ? 'max-h-[calc(100vh-72px)] overflow-y-auto opacity-100' : 'max-h-0 overflow-hidden opacity-0'
         }`}
       >
-        <nav className="mx-auto flex max-w-7xl flex-col gap-3 px-5 py-5 md:px-8" aria-label="Mobile Navigation">
+        <nav className="mx-auto flex max-w-7xl flex-col gap-4 px-5 py-5 md:px-8" aria-label="Mobile Navigation">
           {navLinks.map((link) => (
             <a
               key={link.href}
               href={link.href}
               onClick={closeMenu}
-              className="rounded-xl px-3 py-2 text-brand-cream/90 transition hover:bg-brand-charcoal hover:text-brand-gold"
+              className="flex min-h-11 items-center rounded-xl px-3 text-brand-cream/90 transition hover:bg-brand-charcoal hover:text-brand-gold"
             >
               {link.label}
             </a>
@@ -79,14 +79,14 @@ function Navbar() {
             target="_blank"
             rel="noreferrer"
             onClick={closeMenu}
-            className="mt-1 inline-flex items-center justify-center rounded-full border border-[#d9b57e] bg-[linear-gradient(180deg,#e5bf86_0%,#c99654_100%)] px-5 py-2 text-sm font-extrabold uppercase tracking-[0.08em] text-[#120e08] shadow-soft transition hover:brightness-105"
+            className="mt-3 inline-flex items-center justify-center rounded-full border border-[#d9b57e] bg-[linear-gradient(180deg,#e5bf86_0%,#c99654_100%)] px-5 py-2 text-sm font-extrabold uppercase tracking-[0.08em] text-[#120e08] shadow-soft transition hover:brightness-105"
           >
             Jetzt Essen bestellen
           </a>
           <a
             href="#reservierung"
             onClick={closeMenu}
-            className="mt-2 inline-flex items-center justify-center rounded-full border border-brand-gold px-5 py-2 text-sm font-semibold text-brand-gold transition hover:bg-brand-gold hover:text-[#120e08]"
+            className="inline-flex items-center justify-center rounded-full border border-brand-gold px-5 py-2 text-sm font-semibold text-brand-gold transition hover:bg-brand-gold hover:text-[#120e08]"
           >
             Tisch reservieren
           </a>
